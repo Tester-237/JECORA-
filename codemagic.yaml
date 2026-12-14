@@ -1,7 +1,7 @@
 workflows:
   android-apk:
     name: Jemuran APK
-    instance_type: linux_x2
+    instance_type: mac_mini_m2
     max_build_duration: 30
     environment:
       node: 22
@@ -13,7 +13,7 @@ workflows:
         script: |
           if [ ! -d android ]; then npx cap add android; fi
           MF=android/app/src/main/AndroidManifest.xml
-          grep -q POST_NOTIFICATIONS $MF || sed -i 's#</manifest>#    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n</manifest>#' $MF
+          grep -q POST_NOTIFICATIONS $MF || perl -0pi -e 's#</manifest>#    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n</manifest>#' $MF
           npx cap sync android
       - name: Build APK debug
         script: |
