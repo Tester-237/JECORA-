@@ -1,0 +1,10 @@
+{
+  "appId": "com.contoh.jemuran",
+  "appName": "Jemuran Pintar",
+  "webDir": "www",
+  "server": { "androidScheme": "http", "cleartext": true },
+  "plugins": {
+    "CapacitorHttp": { "enabled": true },
+    "LocalNotifications": {}
+  }
+}
